@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Analyzer - Suraksha</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="analyzer-styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a href="index.html" class="navbar-logo">
+        <div class="logo-icon">S</div>
+        <span>SURAKSHA</span>
+      </a>
+      
+      <div class="navbar-menu">
+        <a href="index.html#features" class="nav-link">Features</a>
+        <a href="index.html#products" class="nav-link">Products</a>
+        <a href="analyzer.html" class="nav-link active">Analyzer</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="analyzer.html" class="nav-btn">Get Started</a>
+      </div>
+
+      <button class="navbar-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="analyzer-main">
+    <!-- Header -->
+    <div class="analyzer-header">
+      <h1>Video Security Analyzer</h1>
+      <p>Upload and analyze your surveillance footage with AI-powered detection</p>
+    </div>
+
+    <div class="analyzer-container">
+      <!-- Upload Section -->
+      <section class="upload-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-icon">📹</div>
+          <h2>Upload Your Video</h2>
+          <p>Drag and drop your video file or click to browse</p>
+          <p class="upload-formats">Supported: MP4, MOV, AVI, WebM (Max 500MB)</p>
+          <input type="file" id="videoInput" accept="video/*" hidden>
+          <button class="upload-btn" id="uploadBtn">Choose Video</button>
+        </div>
+      </section>
+
+      <!-- Preview & Analysis Section -->
+      <section class="analysis-section" id="analysisSection" style="display: none;">
+        <div class="analysis-grid">
+          <!-- Video Preview -->
+          <div class="video-preview">
+            <video id="videoPlayer" controls></video>
+            <div class="video-info" id="videoInfo">
+              <div class="info-item">
+                <span class="label">Status:</span>
+                <span class="value">Analyzing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="results-panel">
+            <div class="results-header">
+              <h3>Detection Results</h3>
+              <div class="progress-container">
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+              </div>
+            </div>
+
+            <!-- Detections List -->
+            <div class="detections-list" id="detectionsList">
+              <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="summary-stats" id="summaryStats">
+              <!-- Will be populated by JavaScript -->
+            </div>
+
+            <!-- Timeline -->
+            <div class="detection-timeline" id="detectionTimeline">
+              <h4>Detection Timeline</h4>
+              <div class="timeline" id="timelineContent">
+                <!-- Will be populated by JavaScript -->
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <button class="btn btn-primary" id="downloadBtn">Download Report</button>
+              <button class="btn btn-secondary" id="resetBtn">Analyze Another</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="footer-logo">
+            <div class="logo-icon">S</div>
+            <span>SURAKSHA</span>
+          </a>
+          <p>Enterprise-grade AI-powered security solutions for intelligent surveillance and threat detection.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="index.html#products">SENTINEL Pro</a></li>
+            <li><a href="index.html#products">FORTRESS Elite</a></li>
+            <li><a href="index.html#products">SECURE Hub</a></li>
+            <li><a href="analyzer.html">Video Analyzer</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API Reference</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Case Studies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Suraksha Security Solutions. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Legal Notice</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="analyzer.js"></script>
+</body>
+</html>
